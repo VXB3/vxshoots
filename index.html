@@ -2,267 +2,144 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>VX SHOOTS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Syne:wght@400;600&display=swap" rel="stylesheet">
-
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
+body { background: #000; font-family: 'Syne', sans-serif; overflow-x: hidden; }
 
-body {
-  background: #000;
-  font-family: 'Syne', sans-serif;
-  overflow-x: hidden;
-}
-
-/* ── FIXED VX SHOOTS LOGO ─────────────────── */
 .vx-logo {
-  position: fixed;
-  top: 50%;
-  left: 50%;
+  position: fixed; top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   z-index: 200;
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 800;
-  font-size: clamp(80px, 13vw, 180px);
+  font-size: clamp(48px, 12vw, 180px);
   color: #F5C400;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-align: center;
-  pointer-events: none;
-  user-select: none;
-  line-height: 1;
-  text-shadow:
-    0 0 80px rgba(245, 196, 0, 0.2),
-    0 2px 6px rgba(0, 0, 0, 0.6);
+  pointer-events: none; user-select: none;
+  line-height: 1; white-space: nowrap;
+  text-shadow: 0 0 80px rgba(245,196,0,0.2), 0 2px 6px rgba(0,0,0,0.6);
 }
 
-/* ── SCROLL INDICATOR ─────────────────────── */
 .scroll-hint {
   position: fixed;
-  bottom: 36px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: max(28px, env(safe-area-inset-bottom, 28px));
+  left: 50%; transform: translateX(-50%);
   z-index: 200;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
   transition: opacity 0.6s ease;
 }
 .scroll-hint.gone { opacity: 0; pointer-events: none; }
-.scroll-hint span {
-  font-size: 9px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
-}
-.scroll-line {
-  width: 1px;
-  height: 36px;
-  background: linear-gradient(to bottom, #F5C400, transparent);
-  animation: pulse 1.8s ease-in-out infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 0.25; transform: scaleY(0.6); }
-  50%       { opacity: 1;    transform: scaleY(1);   }
-}
+.scroll-hint span { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+.scroll-line { width: 1px; height: 32px; background: linear-gradient(to bottom, #F5C400, transparent); animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:.25;transform:scaleY(.6);} 50%{opacity:1;transform:scaleY(1);} }
 
-/* ── IMAGE SLIDES ─────────────────────────── */
-.slide {
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-  position: relative;
-}
-.slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
+.slide { width: 100vw; height: 100vh; height: 100svh; overflow: hidden; position: relative; }
+.slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 
-/* ── CONTACT SECTION ──────────────────────── */
 .contact {
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100svh;
   background: #000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 100px 40px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 80px 32px;
+  padding-bottom: max(80px, env(safe-area-inset-bottom, 80px));
   position: relative;
 }
-
 .contact::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 8%; right: 8%;
-  height: 1px;
+  content: ''; position: absolute; top: 0; left: 8%; right: 8%; height: 1px;
   background: linear-gradient(to right, transparent, rgba(245,196,0,0.4), transparent);
 }
-
 .contact-logo {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 800;
-  font-size: clamp(64px, 8vw, 120px);
-  color: #F5C400;
-  letter-spacing: 0.14em;
-  margin-bottom: 10px;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: clamp(42px, 10vw, 96px);
+  color: #F5C400; letter-spacing: 0.14em; margin-bottom: 8px; text-align: center;
 }
-
 .contact-tagline {
-  font-size: 11px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.3);
-  margin-bottom: 72px;
+  font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); margin-bottom: 52px; text-align: center;
 }
-
-.contact-grid {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 500px;
-  gap: 0;
-}
-
-.contact-row {
-  display: flex;
-  flex-direction: column;
-  padding: 28px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-}
-.contact-row:last-child {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.contact-row-label {
-  font-size: 9px;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.25);
-  margin-bottom: 10px;
-}
-
-.contact-row a {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 700;
-  font-size: 30px;
-  letter-spacing: 0.08em;
-  color: #fff;
-  text-decoration: none;
-  transition: color 0.25s;
-}
+.contact-grid { display: flex; flex-direction: column; width: 100%; max-width: 500px; }
+.contact-row { display: flex; flex-direction: column; padding: 22px 0; border-top: 1px solid rgba(255,255,255,0.07); }
+.contact-row:last-child { border-bottom: 1px solid rgba(255,255,255,0.07); }
+.contact-row-label { font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 8px; }
+.contact-row a { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(22px, 6vw, 30px); letter-spacing: 0.08em; color: #fff; text-decoration: none; transition: color 0.25s; }
 .contact-row a:hover { color: #F5C400; }
+.contact-copy { margin-top: 52px; font-size: 10px; letter-spacing: 0.12em; color: rgba(255,255,255,0.15); text-transform: uppercase; text-align: center; }
 
-.contact-copy {
-  margin-top: 80px;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.15);
-  text-transform: uppercase;
+@media (max-width: 480px) {
+  .vx-logo { font-size: clamp(44px, 13vw, 72px); letter-spacing: 0.1em; }
+  .contact { padding: 60px 24px; }
+  .contact-tagline { margin-bottom: 40px; letter-spacing: 0.2em; }
 }
 </style>
 </head>
 <body>
 
-<!-- ── FIXED LOGO ──────────────────────────── -->
 <div class="vx-logo">VX SHOOTS</div>
+<div class="scroll-hint" id="scrollHint"><span>Scroll</span><div class="scroll-line"></div></div>
 
-<!-- ── SCROLL HINT ─────────────────────────── -->
-<div class="scroll-hint" id="scrollHint">
-  <span>Scroll</span>
-  <div class="scroll-line"></div>
-</div>
+<div class="slide"><img src="F1_CL.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT03728.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="F2_CL.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="F3_BW.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT07589_2.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT07593.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT07603.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="IMG_4209.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="IMG_3080.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT04120_1.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="IMG_5351.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT04491.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT07778.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT07837v2.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT08007.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT08046.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT08145.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT08232v2.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT08289_1.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT08333.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT04649.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT06525.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT07663.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT08234.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT05407.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="IMG_0666.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT03503.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT03359.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT03463.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT03479.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="IMG_4287.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="IMG_9932.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT07671.jpg" alt="VX Shoots"></div>
+<div class="slide"><img src="OCT08175.jpg" alt="VX Shoots"></div>
 
-<!-- ── IMAGES ──────────────────────────────── -->
-
-<!-- Automotive -->
-<div class="slide"><img src="F1_CL.jpg"         alt="VX Shoots"></div>
-<div class="slide"><img src="OCT03728.jpg"       alt="VX Shoots"></div>
-<div class="slide"><img src="F2_CL.jpg"          alt="VX Shoots"></div>
-<div class="slide"><img src="F3_BW.jpg"          alt="VX Shoots"></div>
-
-<!-- Fashion / Portrait -->
-<div class="slide"><img src="OCT07589_2.jpg"     alt="VX Shoots"></div>
-<div class="slide"><img src="OCT07593.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT07603.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="IMG_4209.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="IMG_3080.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT04120_1.jpg"      alt="VX Shoots"></div>
-
-<!-- Music / Live -->
-<div class="slide"><img src="IMG_5351.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT04491.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT07778.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT07837v2.jpg"      alt="VX Shoots"></div>
-<div class="slide"><img src="OCT08007.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT08046.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT08145.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT08232v2.jpg"      alt="VX Shoots"></div>
-<div class="slide"><img src="OCT08289_1.jpg"      alt="VX Shoots"></div>
-<div class="slide"><img src="OCT08333.jpg"        alt="VX Shoots"></div>
-
-<!-- Club / Events -->
-<div class="slide"><img src="OCT04649.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT06525.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT07663.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT08234.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT05407.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="IMG_0666.jpg"        alt="VX Shoots"></div>
-
-<!-- Documentary / BTS -->
-<div class="slide"><img src="OCT03503.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT03359.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT03463.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT03479.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="IMG_4287.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="IMG_9932.jpg"        alt="VX Shoots"></div>
-
-<!-- RICHIE series closer -->
-<div class="slide"><img src="OCT07671.jpg"        alt="VX Shoots"></div>
-<div class="slide"><img src="OCT08175.jpg"        alt="VX Shoots"></div>
-
-<!-- ── CONTACT ─────────────────────────────── -->
 <footer class="contact" id="contact">
-
   <div class="contact-logo">VX SHOOTS</div>
   <div class="contact-tagline">Photography &amp; Videography</div>
-
   <div class="contact-grid">
-
     <div class="contact-row">
       <div class="contact-row-label">Instagram</div>
       <a href="https://instagram.com/vx__shoots" target="_blank" rel="noopener">@vx__shoots</a>
     </div>
-
     <div class="contact-row">
       <div class="contact-row-label">Based in</div>
-      <a href="#" style="pointer-events:none; cursor:default;">Scotland / UK</a>
+      <a href="#" style="pointer-events:none;cursor:default;">Scotland / UK</a>
     </div>
-
   </div>
-
   <p class="contact-copy">© 2025 VX Shoots — All rights reserved</p>
-
 </footer>
 
 <script>
-  // Hide scroll hint on first scroll
-  const hint = document.getElementById('scrollHint');
-  let gone = false;
-  window.addEventListener('scroll', () => {
-    if (!gone && window.scrollY > 60) {
-      hint.classList.add('gone');
-      gone = true;
-    }
-  }, { passive: true });
+const hint = document.getElementById('scrollHint');
+let gone = false;
+window.addEventListener('scroll', () => {
+  if (!gone && window.scrollY > 60) { hint.classList.add('gone'); gone = true; }
+}, { passive: true });
 </script>
-
 </body>
 </html>
